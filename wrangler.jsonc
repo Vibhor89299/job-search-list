@@ -1,0 +1,6 @@
+{
+  "name": "job-feed",
+  "main": "entry.py",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["python_workers"]
+}

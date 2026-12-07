@@ -1,0 +1,7 @@
+# Notes (backend track)
+**What broke:** (1) `min_years` took the last number, so "0-2 yrs" read as 2 and "1-3 years" as 3: freshers dropped. (2) `normalize_city` looked up aliases case-sensitively ("Bangalore", "Delhi" missed). (3) `dedupe` keyed on exact strings, so "pune"/"Pune" and "DATA ANALYST" were different posts.
+**Changed:** `min_years` uses the first number; city lookup lowercases; dedupe key is casefolded company+title+normalized city (URL is ignored, so tracking params can't matter). `load()` default path is anchored to the repo, not the cwd.
+**Added:** `search()` in `feed.py` (cleans, then filters; city goes through `normalize_city`, role is a case-insensitive title match, newest first). `app.py` (Flask; `pip install -r requirements-flask.txt`) serves `GET /jobs?city=&q=` as a bare JSON list. 3 extra tests in `tests/test_search.py`.
+**Threw away:** a `{count, jobs}` response wrapper (spec says JSON sorted list), and URL-based dedupe (the docstring defines duplicates by company+title+city).
+**Deployed:** Cloudflare Python Worker (`entry.py`, `wrangler.jsonc`), live at https://job-feed.rawatvibhor53.workers.dev/jobs?city=Pune&q=analyst (checked with curl). **Not done:** the upload bundled `node_modules/`, `.venv/` and `tests/` (~16 MB) because the Worker lives at the repo root; not cleaned up. `vercel.json`/`api/` are unused and untested. No pagination, no input validation beyond empty params.
+**Assumption:** "fresher" stays as defined in the starter code (min years <= 1), so "1-3 years" counts.

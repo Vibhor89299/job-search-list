@@ -1,0 +1,8 @@
+.pytest_cache/
+.venv-workers/
+.venv/
+.vercel/
+.wrangler/
+__pycache__/
+node_modules/
+python_modules/
